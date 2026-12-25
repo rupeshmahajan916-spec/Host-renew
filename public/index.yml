@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storm Hosting — Renew</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; max-width: 580px; margin: 40px auto; padding: 0 16px; }
+    .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 20px; }
+    select, input, button { width: 100%; padding: 12px; border-radius: 10px; border: 0; margin-top: 10px; font-size: 14px; box-sizing: border-box; }
+    select, input { background: #111827; color: #fff; border: 1px solid #334155; }
+    button { background: #38bdf8; color: #090d16; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none; }
+    .bar-wrap { background: #1e293b; height: 14px; border-radius: 999px; overflow: hidden; margin: 14px 0; }
+    .bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.25s ease; }
+    .ad-box { border: 1px dashed #475569; border-radius: 12px; padding: 14px; margin: 14px 0; text-align: center; color: #94a3b8; font-size: 13px; }
+    .status { margin-top: 12px; font-size: 14px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Storm Hosting — Ad Renew (+12h)</h2>
+
+    <button id="renewBtn" type="button">Renew</button>
+
+    <div id="formBox" class="hidden">
+      <select id="panelSelect">
+        <option value="">Select Panel / Site URL</option>
+      </select>
+      <input id="serverInput" placeholder="Enter Server IP / ID / Identifier" />
+      <button id="startBtn" type="button">Start 20-Ad Session</button>
+    </div>
+
+    <div id="adBoxWrap" class="hidden">
+      <div class="ad-box">Ad Slot (Adsterra / PropellerAds banner script)</div>
+      <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+      <div id="counter">Progress: 0 / 20</div>
+      <button id="stepBtn" type="button" disabled>Verify Ad Step</button>
+    </div>
+
+    <div id="status" class="status">Renew dabao, panel select karo, aur IP/ID daalo.</div>
+  </div>
+
+  <script>
+    let token = null;
+    const renewBtn = document.getElementById('renewBtn');
+    const formBox = document.getElementById('formBox');
+    const panelSelect = document.getElementById('panelSelect');
+    const serverInput = document.getElementById('serverInput');
+    const startBtn = document.getElementById('startBtn');
+    const adBoxWrap = document.getElementById('adBoxWrap');
+    const stepBtn = document.getElementById('stepBtn');
+    const bar = document.getElementById('bar');
+    const counter = document.getElementById('counter');
+    const statusEl = document.getElementById('status');
+
+    async function loadPanels() {
+      try {
+        const r = await fetch('/api/panels');
+        const d = await r.json();
+        (d.panels || []).forEach((url) => {
+          const opt = document.createElement('option');
+          opt.value = url;
+          opt.textContent = url;
+          panelSelect.appendChild(opt);
+        });
+      } catch (_) {}
+    }
+    loadPanels();
+
+    renewBtn.onclick = () => {
+      formBox.classList.remove('hidden');
+      renewBtn.classList.add('hidden');
+      statusEl.textContent = 'Step 1: Panel URL select karo, Step 2: IP/ID daalo.';
+    };
+
+    startBtn.onclick = async () => {
+      const panelUrl = panelSelect.value;
+      const serverInputVal = serverInput.value.trim();
+      if (!panelUrl) return (statusEl.textContent = 'Pehle panel URL select karo.');
+      if (!serverInputVal) return (statusEl.textContent = 'Ab server IP ya ID daalo.');
+
+      const r = await fetch('/api/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ panelUrl, serverInput: serverInputVal }),
+      });
+      const d = await r.json();
+      if (!r.ok) return (statusEl.textContent = d.error || 'Start failed');
+
+      token = dataOrToken(d);
+      adBoxWrap.classList.remove('hidden');
+      bar.style.width = '0%';
+      counter.textContent = 'Progress: 0 / 20';
+      stepBtn.disabled = false;
+      statusEl.textContent = '20 ads complete karo for +12h renew.';
+    };
+
+    function dataOrToken(d) {
+      return d.token;
+    }
+
+    stepBtn.onclick = async () => {
+      if (!token) return;
+      const r = await fetch('/api/ad-step', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, secret: 'change-me' }),
+      });
+      const d = await r.json();
+      if (!r.ok) return (statusEl.textContent = d.error || 'Step failed');
+
+      const c = d.unlocked ? 20 : d.count;
+      bar.style.width = `${(c / 20) * 100}%`;
+      counter.textContent = `Progress: ${c} / 20`;
+
+      if (d.unlocked) {
+        stepBtn.disabled = true;
+        token = null;
+        statusEl.textContent = `Renewed Server #${d.serverId} on ${d.panelUrl} (+12h).`;
+      }
+    };
+  </script>
+</body>
+</html>
