@@ -397,7 +397,7 @@
     </div>
   </div>
 
-  <!-- Every 3rd Renew Click Interstitial Modal -->
+  <!-- Every 3rd Click Interstitial Modal -->
   <div id="popAdOverlay" class="pop-overlay hidden">
     <div class="pop-card">
       <div class="pop-top">
@@ -412,6 +412,7 @@
     const AD_URL = 'https://example.com';
     const MIN_RETURN_MS = 5000;
     const TOTAL_STEPS = 20;
+    const AD_EVERY_N_CLICKS = 3;
 
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById('themeBtn');
@@ -447,8 +448,10 @@
     const popAdOverlay = document.getElementById('popAdOverlay');
     const popCloseBtn = document.getElementById('popCloseBtn');
 
-    let renewClicks = Number(localStorage.getItem('storm_renew_clicks') || 0);
-    let pendingRenewAction = null;
+    let actionClicks = Number(localStorage.getItem('storm_action_clicks') || 0);
+    let pendingAction = null;
+    let modalTimer = null;
+
     let token = null;
     let mockMode = false;
     let count = 0;
@@ -475,6 +478,60 @@
       leftStat.textContent = String(TOTAL_STEPS - count);
     }
 
+    function showInterstitialAd(onDone) {
+      if (modalTimer) {
+        clearInterval(modalTimer);
+        modalTimer = null;
+      }
+      pendingAction = onDone;
+      popAdOverlay.classList.remove('hidden');
+
+      let secondsLeft = 5;
+      popCloseBtn.disabled = true;
+      popCloseBtn.textContent = `Close (${secondsLeft}s)`;
+
+      modalTimer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          clearInterval(modalTimer);
+          modalTimer = null;
+          popCloseBtn.disabled = false;
+          popCloseBtn.textContent = 'Close Ad';
+        } else {
+          popCloseBtn.textContent = `Close (${secondsLeft}s)`;
+        }
+      }, 1000);
+    }
+
+    function runWithEveryThirdAd(callback) {
+      actionClicks += 1;
+      localStorage.setItem('storm_action_clicks', String(actionClicks));
+
+      if (actionClicks % AD_EVERY_N_CLICKS === 0) {
+        showInterstitialAd(callback);
+      } else {
+        callback();
+      }
+    }
+
+    popCloseBtn.addEventListener('click', () => {
+      if (popCloseBtn.disabled) return;
+      popAdOverlay.classList.add('hidden');
+      const next = pendingAction;
+      pendingAction = null;
+      if (typeof next === 'function') next();
+    });
+
+    function openRenewForm() {
+      renewBtn.classList.add('hidden');
+      formBox.classList.remove('hidden');
+      statusEl.textContent = `Select a panel URL and enter your Server IP or ID. (Click #${actionClicks})`;
+    }
+
+    renewBtn.addEventListener('click', () => {
+      runWithEveryThirdAd(openRenewForm);
+    });
+
     function unlockVerify() {
       if (!waiting) return;
       waiting = false;
@@ -484,7 +541,7 @@
       statusEl.textContent = '5 seconds complete. Click "Verify Step (+1)" to continue.';
     }
 
-    // Load panel list from backend when available
+    // Load allowed panel URLs from backend when available
     fetch('/api/panels')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -498,49 +555,6 @@
         });
       })
       .catch(() => {});
-
-    function showInterstitialAd(onDone) {
-      pendingRenewAction = onDone;
-      popAdOverlay.classList.remove('hidden');
-      let secondsLeft = 5;
-      popCloseBtn.disabled = true;
-      popCloseBtn.textContent = `Close (${secondsLeft}s)`;
-
-      const modalTimer = setInterval(() => {
-        secondsLeft -= 1;
-        if (secondsLeft <= 0) {
-          clearInterval(modalTimer);
-          popCloseBtn.disabled = false;
-          popCloseBtn.textContent = 'Close Ad';
-        } else {
-          popCloseBtn.textContent = `Close (${secondsLeft}s)`;
-        }
-      }, 1000);
-    }
-
-    popCloseBtn.addEventListener('click', () => {
-      if (popCloseBtn.disabled) return;
-      popAdOverlay.classList.add('hidden');
-      const next = pendingRenewAction;
-      pendingRenewAction = null;
-      if (typeof next === 'function') next();
-    });
-
-    function openRenewForm() {
-      renewBtn.classList.add('hidden');
-      formBox.classList.remove('hidden');
-      statusEl.textContent = 'Select a panel URL and enter your Server IP or ID.';
-    }
-
-    renewBtn.addEventListener('click', () => {
-      renewClicks += 1;
-      localStorage.setItem('storm_renew_clicks', String(renewClicks));
-      if (renewClicks % 3 === 0) {
-        showInterstitialAd(openRenewForm);
-      } else {
-        openRenewForm();
-      }
-    });
 
     startBtn.addEventListener('click', async () => {
       const panelUrl = panelSelect.value;
@@ -591,7 +605,7 @@
       try {
         window.open(AD_URL, '_blank', 'noopener,noreferrer');
       } catch {
-        // Ignore popup blocker errors so the 5-second timer still runs
+        // Ignore popup blocker errors so the timer still completes
       }
 
       clearTimers();
@@ -614,7 +628,7 @@
         }
       }, 200);
 
-      // Guaranteed fallback unlock after 5.1 seconds
+      // Fallback unlock in case setInterval is throttled
       cooldownTimeout = setTimeout(() => {
         unlockVerify();
       }, MIN_RETURN_MS + 100);
@@ -693,12 +707,13 @@
       openedAt = 0;
       token = null;
       stepBox.classList.add('hidden');
-      formBox.classList.remove('hidden');
+      formBox.classList.add('hidden');
+      renewBtn.classList.remove('hidden');
       updateProgress(0);
       verifyBtn.disabled = true;
       verifyBtn.textContent = '2. Verify Step (+1)';
       openBtn.disabled = false;
-      statusEl.textContent = 'Session reset. Select a panel URL and enter your Server IP or ID.';
+      statusEl.textContent = 'Session reset. Press "Renew Server" to start again.';
     });
   </script>
 </body>
