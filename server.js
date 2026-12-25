@@ -7,7 +7,8 @@ const app = express();
 app.use(express.json());
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static frontend directly from repo root (matches GitHub Pages /(root))
+app.use(express.static(__dirname, { index: 'index.html' }));
 
 const PORT = Number(process.env.PORT || 3000);
 const PTERO_APP_KEY = process.env.PTERO_APP_KEY || '';
