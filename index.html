@@ -91,6 +91,7 @@
       font-weight: 600;
       color: var(--muted);
       padding: 6px;
+      text-decoration: none;
     }
 
     .card {
@@ -137,6 +138,26 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .support-banner {
+      background: var(--field);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .ab-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     .stats-grid {
@@ -306,8 +327,11 @@
       border-radius: 14px;
       border: 1px dashed var(--glass-border);
       background: var(--field);
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
       text-align: center;
       font-size: 13px;
       color: var(--muted);
@@ -317,12 +341,12 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Top Edge Ads (AD 1 - AD 4) -->
+    <!-- Top Edge Sponsor Slots (AD 1 - AD 4) -->
     <div class="ad-row">
-      <div class="ad" data-slot="1">AD 1</div>
-      <div class="ad" data-slot="2">AD 2</div>
-      <div class="ad" data-slot="3">AD 3</div>
-      <div class="ad" data-slot="4">AD 4</div>
+      <a class="ad" data-slot="1" href="https://asiafilm.org/4/35e141845fb3437660b1a46e23c93f6f" target="_blank" rel="noopener noreferrer">Sponsor 1</a>
+      <a class="ad" data-slot="2" href="https://asiafilm.org/4/bac94467804b2b9eae9cff12d844e499" target="_blank" rel="noopener noreferrer">Sponsor 2</a>
+      <a class="ad" data-slot="3" href="https://asiafilm.org/4/5af658d6954fd09ef4a4ef3b4d5e9196" target="_blank" rel="noopener noreferrer">Sponsor 3</a>
+      <a class="ad" data-slot="4" href="https://asiafilm.org/4/35e141845fb3437660b1a46e23c93f6f" target="_blank" rel="noopener noreferrer">Sponsor 4</a>
     </div>
 
     <!-- Extended Center Card -->
@@ -332,10 +356,18 @@
           <span class="dot"></span>
           <div>
             <h1>Storm Hosting</h1>
-            <div class="sub">Liquid Glass Renew (+12h)</div>
+            <div class="sub">Server Renewal (+12h)</div>
           </div>
         </div>
         <button id="themeBtn" class="toggle" type="button">Light Mode</button>
+      </div>
+
+      <div class="support-banner">
+        <strong>Support Free Hosting:</strong> Ads fund server infrastructure so you do not pay out of pocket. Please disable your ad blocker and support this host to keep renewals running.
+      </div>
+
+      <div id="abBanner" class="ab-banner hidden">
+        <strong>Ad Blocker / Popup Blocked Detected:</strong> Please disable your ad blocker or allow popups for this site, then click <strong>Open Sponsor Ad</strong> to continue.
       </div>
 
       <div class="stats-grid">
@@ -385,15 +417,15 @@
         </div>
       </div>
 
-      <div id="status" class="status">Press "Renew Server", select a panel, and enter your Server IP or ID.</div>
+      <div id="status" class="status">Press "Renew Server", select a panel, and enter your Server IP or ID to support this host.</div>
     </main>
 
-    <!-- Bottom Edge Ads (AD 5 - AD 8) -->
+    <!-- Bottom Edge Sponsor Slots (AD 5 - AD 8) -->
     <div class="ad-row">
-      <div class="ad" data-slot="5">AD 5</div>
-      <div class="ad" data-slot="6">AD 6</div>
-      <div class="ad" data-slot="7">AD 7</div>
-      <div class="ad" data-slot="8">AD 8</div>
+      <a class="ad" data-slot="5" href="https://asiafilm.org/4/bac94467804b2b9eae9cff12d844e499" target="_blank" rel="noopener noreferrer">Sponsor 5</a>
+      <a class="ad" data-slot="6" href="https://asiafilm.org/4/5af658d6954fd09ef4a4ef3b4d5e9196" target="_blank" rel="noopener noreferrer">Sponsor 6</a>
+      <a class="ad" data-slot="7" href="https://asiafilm.org/4/35e141845fb3437660b1a46e23c93f6f" target="_blank" rel="noopener noreferrer">Sponsor 7</a>
+      <a class="ad" data-slot="8" href="https://asiafilm.org/4/bac94467804b2b9eae9cff12d844e499" target="_blank" rel="noopener noreferrer">Sponsor 8</a>
     </div>
   </div>
 
@@ -401,21 +433,32 @@
   <div id="popAdOverlay" class="pop-overlay hidden">
     <div class="pop-card">
       <div class="pop-top">
-        <strong>Sponsored Ad</strong>
+        <strong>Sponsored Support Ad</strong>
         <button id="popCloseBtn" class="toggle" type="button" disabled>Close (5s)</button>
       </div>
-      <div class="pop-body">Place your Interstitial or Native Ad script here.</div>
+      <div class="pop-body">
+        <div>Support this host by visiting our sponsor before continuing.</div>
+        <a id="popSponsorLink" class="ad" style="width:100%;min-height:54px;" href="https://asiafilm.org/4/5af658d6954fd09ef4a4ef3b4d5e9196" target="_blank" rel="noopener noreferrer">Open Sponsor Link</a>
+      </div>
     </div>
   </div>
 
+  <!-- Bait element for basic ad-blocker detection -->
+  <div class="adsbox ad-banner" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true"></div>
+
   <script>
-    const AD_URL = 'https://example.com';
+    const AD_URLS = [
+      'https://asiafilm.org/4/35e141845fb3437660b1a46e23c93f6f',
+      'https://asiafilm.org/4/bac94467804b2b9eae9cff12d844e499',
+      'https://asiafilm.org/4/5af658d6954fd09ef4a4ef3b4d5e9196',
+    ];
     const MIN_RETURN_MS = 5000;
     const TOTAL_STEPS = 20;
     const AD_EVERY_N_CLICKS = 3;
 
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById('themeBtn');
+    const abBanner = document.getElementById('abBanner');
 
     function setTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
@@ -427,6 +470,17 @@
     themeBtn.addEventListener('click', () => {
       setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
+
+    function detectAdBlocker() {
+      const bait = document.querySelector('.adsbox');
+      if (!bait) return false;
+      const style = window.getComputedStyle(bait);
+      return style.display === 'none' || style.visibility === 'hidden' || bait.offsetHeight === 0;
+    }
+
+    if (detectAdBlocker()) {
+      abBanner.classList.remove('hidden');
+    }
 
     const renewBtn = document.getElementById('renewBtn');
     const formBox = document.getElementById('formBox');
@@ -447,18 +501,27 @@
 
     const popAdOverlay = document.getElementById('popAdOverlay');
     const popCloseBtn = document.getElementById('popCloseBtn');
+    const popSponsorLink = document.getElementById('popSponsorLink');
 
     let actionClicks = Number(localStorage.getItem('storm_action_clicks') || 0);
+    let adCursor = 0;
     let pendingAction = null;
     let modalTimer = null;
 
     let token = null;
+    let stepNonce = null;
     let mockMode = false;
     let count = 0;
     let openedAt = 0;
     let waiting = false;
     let cooldownInterval = null;
     let cooldownTimeout = null;
+
+    function nextAdUrl() {
+      const url = AD_URLS[adCursor % AD_URLS.length];
+      adCursor += 1;
+      return url;
+    }
 
     function clearTimers() {
       if (cooldownInterval) {
@@ -483,6 +546,7 @@
         clearInterval(modalTimer);
         modalTimer = null;
       }
+      popSponsorLink.href = nextAdUrl();
       pendingAction = onDone;
       popAdOverlay.classList.remove('hidden');
 
@@ -525,7 +589,7 @@
     function openRenewForm() {
       renewBtn.classList.add('hidden');
       formBox.classList.remove('hidden');
-      statusEl.textContent = `Select a panel URL and enter your Server IP or ID. (Click #${actionClicks})`;
+      statusEl.textContent = 'Select a panel URL and enter your Server IP or ID to support this host.';
     }
 
     renewBtn.addEventListener('click', () => {
@@ -541,7 +605,6 @@
       statusEl.textContent = '5 seconds complete. Click "Verify Step (+1)" to continue.';
     }
 
-    // Load allowed panel URLs from backend when available
     fetch('/api/panels')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -574,6 +637,7 @@
       openedAt = 0;
       mockMode = false;
       token = null;
+      stepNonce = null;
       updateProgress(0);
 
       try {
@@ -585,6 +649,7 @@
         if (!res.ok) throw new Error('Backend unavailable');
         const data = await res.json();
         token = data.token;
+        stepNonce = data.stepNonce || null;
       } catch {
         mockMode = true;
       }
@@ -597,15 +662,21 @@
       verifyBtn.disabled = true;
       verifyBtn.textContent = '2. Verify Step (+1)';
       statusEl.textContent = mockMode
-        ? 'Preview mode active. Click "Open Sponsor Ad" and wait 5 seconds.'
-        : 'Session active. Complete all 20 ad steps to renew your server for 12 hours.';
+        ? 'Preview mode active. Open the sponsor ad and wait 5 seconds to support this host.'
+        : 'Session active. Complete all 20 sponsor steps to renew your server for 12 hours.';
     });
 
     openBtn.addEventListener('click', () => {
+      const targetUrl = nextAdUrl();
+      let openedWin = null;
       try {
-        window.open(AD_URL, '_blank', 'noopener,noreferrer');
+        openedWin = window.open(targetUrl, '_blank', 'noopener,noreferrer');
       } catch {
-        // Ignore popup blocker errors so the timer still completes
+        openedWin = null;
+      }
+
+      if (!openedWin || detectAdBlocker()) {
+        abBanner.classList.remove('hidden');
       }
 
       clearTimers();
@@ -628,7 +699,6 @@
         }
       }, 200);
 
-      // Fallback unlock in case setInterval is throttled
       cooldownTimeout = setTimeout(() => {
         unlockVerify();
       }, MIN_RETURN_MS + 100);
@@ -656,7 +726,7 @@
       const res = await fetch('/api/ad-step', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, secret: 'change-me' }),
+        body: JSON.stringify({ token, stepNonce }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -664,6 +734,7 @@
         return;
       }
 
+      stepNonce = data.nextNonce || null;
       const nextCount = data.unlocked ? TOTAL_STEPS : data.count;
       updateProgress(nextCount);
       verifyBtn.disabled = true;
@@ -679,26 +750,34 @@
       }
     });
 
-    // Stuck button: resets the active step and adds 1 ad back to quota (count - 1)
-    stuckBtn.addEventListener('click', () => {
+    stuckBtn.addEventListener('click', async () => {
       clearTimers();
       waiting = false;
       openedAt = 0;
 
-      const previousCount = count;
-      if (count > 0) {
+      if (!mockMode && token) {
+        try {
+          const res = await fetch('/api/ad-stuck', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            stepNonce = data.nextNonce || null;
+            updateProgress(data.count);
+          }
+        } catch {
+          if (count > 0) updateProgress(count - 1);
+        }
+      } else if (count > 0) {
         updateProgress(count - 1);
       }
 
       verifyBtn.disabled = true;
       verifyBtn.textContent = '2. Verify Step (+1)';
       openBtn.disabled = false;
-
-      if (previousCount > 0) {
-        statusEl.textContent = `Step reset. 1 ad was added back to your quota (${count}/${TOTAL_STEPS}). Watch this step again.`;
-      } else {
-        statusEl.textContent = `Step reset (${count}/${TOTAL_STEPS}). Click "Open Sponsor Ad" to try again.`;
-      }
+      statusEl.textContent = `Step reset. 1 ad was added back to your quota (${count}/${TOTAL_STEPS}). Please watch this sponsor ad again.`;
     });
 
     resetBtn.addEventListener('click', () => {
@@ -706,6 +785,7 @@
       waiting = false;
       openedAt = 0;
       token = null;
+      stepNonce = null;
       stepBox.classList.add('hidden');
       formBox.classList.add('hidden');
       renewBtn.classList.remove('hidden');
@@ -713,7 +793,7 @@
       verifyBtn.disabled = true;
       verifyBtn.textContent = '2. Verify Step (+1)';
       openBtn.disabled = false;
-      statusEl.textContent = 'Session reset. Press "Renew Server" to start again.';
+      statusEl.textContent = 'Session reset. Press "Renew Server" to support this host and start again.';
     });
   </script>
 </body>
