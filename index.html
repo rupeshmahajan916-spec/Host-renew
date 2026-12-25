@@ -3,68 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Storm Hosting — Renew (+12h)</title>
+  <title>Storm Hosting — Server Renewal (+12h)</title>
   <style>
     :root {
       --bg-1: #04130f; --bg-2: #07261e;
       --orb-1: rgba(16, 185, 129, 0.34); --orb-2: rgba(52, 211, 153, 0.22);
-      --glass: rgba(10, 34, 27, 0.58); --glass-border: rgba(167, 243, 208, 0.22);
-      --glass-hi: rgba(255, 255, 255, 0.28); --field: rgba(3, 18, 14, 0.68);
+      --glass: rgba(10, 34, 27, 0.60); --glass-border: rgba(167, 243, 208, 0.22);
+      --glass-hi: rgba(255, 255, 255, 0.26); --field: rgba(3, 18, 14, 0.72);
       --text: #ecfdf5; --muted: #a7f3d0; --accent: #10b981; --accent-2: #34d399;
-      --ink: #032219; --ad-bg: rgba(16, 185, 129, 0.11);
+      --ink: #032219; --ad-bg: rgba(16, 185, 129, 0.12);
+      --warn-bg: rgba(245, 158, 11, 0.14); --warn-border: rgba(245, 158, 11, 0.4); --warn-text: #fde68a;
     }
     html[data-theme="light"] {
       --bg-1: #e6fff5; --bg-2: #c8f7e4;
-      --orb-1: rgba(16, 185, 129, 0.26); --orb-2: rgba(5, 150, 105, 0.18);
-      --glass: rgba(255, 255, 255, 0.66); --glass-border: rgba(6, 95, 70, 0.18);
-      --glass-hi: rgba(255, 255, 255, 0.88); --field: rgba(255, 255, 255, 0.78);
+      --orb-1: rgba(16, 185, 129, 0.25); --orb-2: rgba(5, 150, 105, 0.18);
+      --glass: rgba(255, 255, 255, 0.70); --glass-border: rgba(6, 95, 70, 0.18);
+      --glass-hi: rgba(255, 255, 255, 0.90); --field: rgba(255, 255, 255, 0.80);
       --text: #052e22; --muted: #065f46; --accent: #059669; --accent-2: #10b981;
       --ink: #ffffff; --ad-bg: rgba(5, 150, 105, 0.12);
+      --warn-bg: rgba(217, 119, 6, 0.12); --warn-border: rgba(217, 119, 6, 0.35); --warn-text: #92400e;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; color: var(--text);
+      margin: 0; min-height: 100dvh; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
       background: radial-gradient(circle at 15% 15%, var(--orb-1), transparent 45%),
-                  radial-gradient(circle at 85% 80%, var(--orb-2), transparent 50%),
+                  radial-gradient(circle at 85% 85%, var(--orb-2), transparent 50%),
                   linear-gradient(155deg, var(--bg-1), var(--bg-2));
-      padding: 16px 12px; display: flex; justify-content: center; align-items: center;
+      padding: 8px; display: flex; justify-content: center;
     }
-    .shell { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; }
+    .shell {
+      width: 100%; max-width: 620px; min-height: calc(100dvh - 16px);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
     .ad-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .ad {
-      min-height: 68px; border-radius: 14px; border: 1px dashed var(--glass-border);
+      min-height: 82px; border-radius: 14px; border: 1px dashed var(--glass-border);
       background: var(--ad-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       display: grid; place-items: center; text-align: center;
-      font-size: 11px; color: var(--muted); padding: 6px;
+      font-size: 11px; font-weight: 600; color: var(--muted); padding: 6px;
     }
     .card {
-      background: var(--glass); backdrop-filter: blur(22px) saturate(165%);
+      flex: 1; background: var(--glass); backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border); border-radius: 24px; padding: 22px;
+      border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-hi);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 0 14px var(--accent-2); }
-    h1 { margin: 0; font-size: 18px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 0 14px var(--accent-2); flex-shrink: 0; }
+    h1 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
     .sub { font-size: 12px; color: var(--muted); }
-    .toggle { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--field); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
-    select, input, button.primary { width: 100%; padding: 13px 14px; border-radius: 14px; font-size: 14px; margin-top: 10px; outline: none; }
+    .toggle {
+      padding: 8px 12px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--field); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stat { background: var(--field); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 8px; text-align: center; }
+    .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat-val { font-size: 15px; font-weight: 700; margin-top: 2px; color: var(--text); }
+    .content-area { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    select, input, button.primary, button.secondary, button.warn {
+      width: 100%; padding: 13px 14px; border-radius: 14px; font-size: 14px; outline: none;
+    }
     select, input { background: var(--field); color: var(--text); border: 1px solid var(--glass-border); }
-    button.primary { border: 1px solid rgba(255,255,255,0.24); background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: var(--ink); font-weight: 700; cursor: pointer; }
+    button.primary {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: var(--ink); font-weight: 700; cursor: pointer;
+    }
     button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
-    .hidden { display: none; }
-    .meter-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 12px; }
-    .bar-wrap { height: 12px; border-radius: 999px; background: var(--field); border: 1px solid var(--glass-border); overflow: hidden; margin-top: 8px; }
+    button.warn {
+      background: var(--warn-bg); color: var(--warn-text);
+      border: 1px solid var(--warn-border); font-weight: 700; cursor: pointer;
+    }
+    button.secondary { background: var(--field); color: var(--muted); border: 1px solid var(--glass-border); font-weight: 600; cursor: pointer; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hidden { display: none !important; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .bar-wrap { height: 12px; border-radius: 999px; background: var(--field); border: 1px solid var(--glass-border); overflow: hidden; }
     .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
-    .status { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: var(--field); border: 1px solid var(--glass-border); font-size: 13px; color: var(--muted); }
-
+    .session-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--muted); background: var(--field);
+      border: 1px solid var(--glass-border); padding: 8px 10px; border-radius: 10px;
+    }
+    .status {
+      padding: 12px 14px; border-radius: 12px; background: var(--field);
+      border: 1px solid var(--glass-border); font-size: 13px; color: var(--muted); line-height: 1.4;
+    }
     .pop-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(2, 12, 9, 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      position: fixed; inset: 0; z-index: 9999; background: rgba(2, 12, 9, 0.78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       display: grid; place-items: center; padding: 16px;
     }
-    .pop-overlay.hidden { display: none; }
     .pop-card {
       width: 100%; max-width: 420px; background: var(--glass);
       border: 1px solid var(--glass-border); border-radius: 22px; padding: 18px;
@@ -80,7 +114,7 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Top 4 Ads (persistent across all stages) -->
+    <!-- Top Edge Ads (AD 1 - AD 4) -->
     <div class="ad-row">
       <div class="ad" data-slot="1">AD 1</div>
       <div class="ad" data-slot="2">AD 2</div>
@@ -88,7 +122,7 @@
       <div class="ad" data-slot="4">AD 4</div>
     </div>
 
-    <!-- Center Renew Card -->
+    <!-- Extended Center Card -->
     <main class="card">
       <div class="top">
         <div class="brand">
@@ -101,32 +135,57 @@
         <button id="themeBtn" class="toggle" type="button">Light Mode</button>
       </div>
 
-      <button id="renewBtn" class="primary" type="button">Renew</button>
-
-      <div id="formBox" class="hidden">
-        <select id="panelSelect">
-          <option value="">Select Panel / Site URL</option>
-          <option value="https://panel1.stormhosting.example">panel1.stormhosting.example</option>
-          <option value="https://panel2.stormhosting.example">panel2.stormhosting.example</option>
-        </select>
-        <input id="serverInput" placeholder="Enter Server IP (e.g. 1.2.3.4:25565) or ID" />
-        <button id="startBtn" class="primary" type="button">Start 20-Ad Session</button>
-      </div>
-
-      <div id="stepBox" class="hidden">
-        <div class="meter-head">
-          <span>+1 count / ad return</span>
-          <span id="counter">0 / 20</span>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Remaining</div>
+          <div id="leftStat" class="stat-val">20</div>
         </div>
-        <div class="bar-wrap"><div id="bar" class="bar"></div></div>
-        <button id="openBtn" class="primary" type="button">1. Open Ad Sponsor (5s)</button>
-        <button id="verifyBtn" class="primary" type="button" disabled>2. Verify Step (+1)</button>
+        <div class="stat">
+          <div class="stat-label">Cooldown</div>
+          <div class="stat-val">5s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Reward</div>
+          <div class="stat-val">+12h</div>
+        </div>
       </div>
 
-      <div id="status" class="status">Renew dabao, panel select karo, aur IP/ID daalo.</div>
+      <div class="content-area">
+        <button id="renewBtn" class="primary" type="button">Renew Server</button>
+
+        <div id="formBox" class="stack hidden">
+          <select id="panelSelect">
+            <option value="">Select Panel / Site URL</option>
+            <option value="https://panel1.stormhosting.example">panel1.stormhosting.example</option>
+            <option value="https://panel2.stormhosting.example">panel2.stormhosting.example</option>
+          </select>
+          <input id="serverInput" placeholder="Enter Server IP (e.g. 1.2.3.4:25565) or ID" />
+          <button id="startBtn" class="primary" type="button">Start 20-Ad Session</button>
+        </div>
+
+        <div id="stepBox" class="stack hidden">
+          <div class="session-meta">
+            <span id="metaTarget">Server: —</span>
+            <span id="metaMode">Mode: Ready</span>
+          </div>
+          <div class="meter-head">
+            <span>+1 count / ad return</span>
+            <span id="counter">0 / 20</span>
+          </div>
+          <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+          <button id="openBtn" class="primary" type="button">1. Open Ad Sponsor (5s)</button>
+          <button id="verifyBtn" class="primary" type="button" disabled>2. Verify Step (+1)</button>
+          <div class="row-2">
+            <button id="stuckBtn" class="warn" type="button">Stuck (+1 Quota)</button>
+            <button id="resetBtn" class="secondary" type="button">Change Server</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="status" class="status">Press "Renew Server", select a panel, and enter your Server IP or ID.</div>
     </main>
 
-    <!-- Bottom 4 Ads (persistent across all stages) -->
+    <!-- Bottom Edge Ads (AD 5 - AD 8) -->
     <div class="ad-row">
       <div class="ad" data-slot="5">AD 5</div>
       <div class="ad" data-slot="6">AD 6</div>
@@ -135,22 +194,22 @@
     </div>
   </div>
 
-  <!-- Every 3rd Renew Click Interstitial Ad Modal -->
+  <!-- Every 3rd Renew Click Interstitial Modal -->
   <div id="popAdOverlay" class="pop-overlay hidden">
     <div class="pop-card">
       <div class="pop-top">
         <strong>Sponsored Ad (Every 3rd Click)</strong>
         <button id="popCloseBtn" class="toggle" type="button" disabled>Close (5s)</button>
       </div>
-      <div class="pop-body">
-        Yahan apna Interstitial / Native Ad script daal
-      </div>
+      <div class="pop-body">Place your Interstitial or Native Ad script here.</div>
     </div>
   </div>
 
   <script>
     const AD_URL = 'https://example.com';
     const MIN_RETURN_MS = 5000;
+    const TOTAL_STEPS = 20;
+
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById('themeBtn');
     const setTheme = (t) => {
@@ -169,16 +228,41 @@
     const stepBox = document.getElementById('stepBox');
     const openBtn = document.getElementById('openBtn');
     const verifyBtn = document.getElementById('verifyBtn');
+    const stuckBtn = document.getElementById('stuckBtn');
+    const resetBtn = document.getElementById('resetBtn');
     const bar = document.getElementById('bar');
     const counter = document.getElementById('counter');
+    const leftStat = document.getElementById('leftStat');
+    const metaTarget = document.getElementById('metaTarget');
+    const metaMode = document.getElementById('metaMode');
     const statusEl = document.getElementById('status');
 
     const popAdOverlay = document.getElementById('popAdOverlay');
     const popCloseBtn = document.getElementById('popCloseBtn');
+
     let renewClicks = Number(localStorage.getItem('storm_renew_clicks') || 0);
     let pendingRenewAction = null;
+    let token = null;
+    let mockMode = false;
+    let count = 0;
+    let openedAt = 0;
+    let waiting = false;
+    let cooldownTimer = null;
 
-    let token = null, mockMode = false, count = 0, openedAt = 0, waiting = false;
+    function updateProgress(val) {
+      count = Math.min(TOTAL_STEPS, Math.max(0, val));
+      bar.style.width = `${(count / TOTAL_STEPS) * 100}%`;
+      counter.textContent = `${count} / ${TOTAL_STEPS}`;
+      leftStat.textContent = String(TOTAL_STEPS - count);
+    }
+
+    function unlockVerifyNow() {
+      waiting = false;
+      clearInterval(cooldownTimer);
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = '2. Verify Step (+1)';
+      statusEl.textContent = '5 seconds complete. Click "Verify Step (+1)" to continue.';
+    }
 
     fetch('/api/panels')
       .then((r) => (r.ok ? r.json() : null))
@@ -222,7 +306,7 @@
     function openRenewForm() {
       renewBtn.classList.add('hidden');
       formBox.classList.remove('hidden');
-      statusEl.textContent = 'Panel URL select karo aur Server IP/ID daalo.';
+      statusEl.textContent = 'Select a panel URL and enter your Server IP or ID.';
     }
 
     renewBtn.onclick = () => {
@@ -233,62 +317,137 @@
     };
 
     startBtn.onclick = async () => {
-      if (!panelSelect.value) return (statusEl.textContent = 'Pehle panel URL select karo.');
-      if (!serverInput.value.trim()) return (statusEl.textContent = 'Ab server IP ya ID daalo.');
-      mockMode = false; count = 0; token = null;
+      const panelUrl = panelSelect.value;
+      const srv = serverInput.value.trim();
+      if (!panelUrl) return (statusEl.textContent = 'Please select a panel URL first.');
+      if (!srv) return (statusEl.textContent = 'Please enter a Server IP or ID.');
+
+      mockMode = false;
+      token = null;
+      updateProgress(0);
+
       try {
         const r = await fetch('/api/start', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ panelUrl: panelSelect.value, serverInput: serverInput.value.trim() }),
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ panelUrl, serverInput: srv }),
         });
-        if (!r.ok) throw new Error();
-        const d = await r.json(); token = d.token;
-      } catch { mockMode = true; }
+        if (!r.ok) throw new Error('API unavailable');
+        const d = await r.json();
+        token = d.token;
+      } catch {
+        mockMode = true;
+      }
+
       formBox.classList.add('hidden');
       stepBox.classList.remove('hidden');
-      bar.style.width = '0%'; counter.textContent = '0 / 20';
-      openBtn.disabled = false; verifyBtn.disabled = true;
-      statusEl.textContent = mockMode ? 'Preview mode: Open Ad (5s) -> wapas aao.' : 'Session active.';
+      metaTarget.textContent = `Server: ${srv}`;
+      metaMode.textContent = mockMode ? 'Mode: Preview' : 'Mode: Live';
+      openBtn.disabled = false;
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = '2. Verify Step (+1)';
+      statusEl.textContent = mockMode
+        ? 'Preview mode active: click "Open Ad Sponsor" and wait 5 seconds.'
+        : 'Session active. Complete all 20 ad steps to renew (+12h).';
     };
 
     openBtn.onclick = () => {
-      window.open(AD_URL, '_blank', 'noopener,noreferrer');
-      openedAt = Date.now(); waiting = true;
-      openBtn.disabled = true; verifyBtn.disabled = true;
-      statusEl.textContent = 'Ad khula hai—5s baad wapas aate hi Verify unlock hoga.';
+      try {
+        window.open(AD_URL, '_blank', 'noopener,noreferrer');
+      } catch {}
+
+      openedAt = Date.now();
+      waiting = true;
+      openBtn.disabled = true;
+      verifyBtn.disabled = true;
+
+      let left = 5;
+      verifyBtn.textContent = `2. Waiting (${left}s)...`;
+      clearInterval(cooldownTimer);
+      cooldownTimer = setInterval(() => {
+        const elapsed = Date.now() - openedAt;
+        left = Math.max(0, Math.ceil((MIN_RETURN_MS - elapsed) / 1000));
+        if (elapsed >= MIN_RETURN_MS) {
+          unlockVerifyNow();
+        } else {
+          verifyBtn.textContent = `2. Waiting (${left}s)...`;
+        }
+      }, 250);
+
+      statusEl.textContent = 'Ad opened. Verify will automatically unlock in 5 seconds.';
     };
 
-    function checkReturn() {
-      if (!waiting) return;
-      if (document.visibilityState === 'visible' && Date.now() - openedAt >= MIN_RETURN_MS) {
-        waiting = false; verifyBtn.disabled = false;
-        statusEl.textContent = 'Return verified (5s+). Ab Verify Step (+1) dabao.';
-      }
-    }
-    document.addEventListener('visibilitychange', checkReturn);
-    window.addEventListener('focus', checkReturn);
-
     verifyBtn.onclick = async () => {
-      if (waiting || Date.now() - openedAt < MIN_RETURN_MS) return;
+      if (waiting || !openedAt || Date.now() - openedAt < MIN_RETURN_MS) return;
+
       if (mockMode) {
-        count = Math.min(20, count + 1);
-        bar.style.width = `${(count / 20) * 100}%`;
-        counter.textContent = `${count} / 20`;
-        verifyBtn.disabled = true; openBtn.disabled = count >= 20;
-        statusEl.textContent = count === 20 ? 'Mock Renewed (+12h).' : `Step ${count}/20 done.`;
+        updateProgress(count + 1);
+        verifyBtn.disabled = true;
+        openBtn.disabled = count >= TOTAL_STEPS;
+        verifyBtn.textContent = '2. Verify Step (+1)';
+        statusEl.textContent =
+          count === TOTAL_STEPS
+            ? 'Mock renewal completed (+12h).'
+            : `Step ${count}/${TOTAL_STEPS} verified. Open the next sponsor ad.`;
         return;
       }
+
       const r = await fetch('/api/ad-step', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, secret: 'change-me' }),
       });
       const d = await r.json();
-      if (!r.ok) return (statusEl.textContent = d.error || 'Error');
-      const c = d.unlocked ? 20 : d.count;
-      bar.style.width = `${(c / 20) * 100}%`; counter.textContent = `${c} / 20`;
+      if (!r.ok) return (statusEl.textContent = d.error || 'Verification failed.');
+
+      const c = d.unlocked ? TOTAL_STEPS : d.count;
+      updateProgress(c);
       verifyBtn.disabled = true;
-      if (d.unlocked) { openBtn.disabled = true; statusEl.textContent = `Renewed #${d.serverId} (+12h).`; }
-      else { openBtn.disabled = false; statusEl.textContent = `Step ${c}/20 done.`; }
+      verifyBtn.textContent = '2. Verify Step (+1)';
+
+      if (d.unlocked) {
+        openBtn.disabled = true;
+        statusEl.textContent = `Renewed server #${d.serverId} (+12h).`;
+      } else {
+        openBtn.disabled = false;
+        statusEl.textContent = `Step ${c}/${TOTAL_STEPS} verified. Open the next sponsor ad.`;
+      }
+    };
+
+    // Stuck button: adds 1 ad back to quota (count - 1) and resets current step
+    stuckBtn.onclick = () => {
+      clearInterval(cooldownTimer);
+      waiting = false;
+      openedAt = 0;
+
+      const prevCount = count;
+      if (count > 0) {
+        updateProgress(count - 1);
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = '2. Verify Step (+1)';
+      openBtn.disabled = false;
+
+      if (prevCount > 0) {
+        statusEl.textContent = `Step reset. 1 ad added back to quota (${count}/${TOTAL_STEPS}). Watch this step again.`;
+      } else {
+        statusEl.textContent = `Current step reset (${count}/${TOTAL_STEPS}). Click "Open Ad Sponsor" to try again.`;
+      }
+    };
+
+    resetBtn.onclick = () => {
+      clearInterval(cooldownTimer);
+      waiting = false;
+      openedAt = 0;
+      token = null;
+      stepBox.classList.add('hidden');
+      formBox.classList.remove('hidden');
+      updateProgress(0);
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = '2. Verify Step (+1)';
+      openBtn.disabled = false;
+      statusEl.textContent = 'Session reset. Select a panel URL and enter your Server IP or ID.';
     };
   </script>
 </body>
